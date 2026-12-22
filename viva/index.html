@@ -4,25 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ليش هيج؟ مراجعة المناقشة</title>
+<title>ليش هيج؟ مراجعة تقرير المفاعل</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238f2469'/><text x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'>؟</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
-<body data-topic="reactor">
+<body>
 <header class="top">
   <h1>ليش هيج؟</h1>
-  <div class="topics" role="group" aria-label="الموضوع">
-    <button data-t="reactor" aria-pressed="true">المفاعل</button>
-    <button data-t="insulation" aria-pressed="false">العازل</button>
-  </div>
+  <span>تقرير المفاعل الأنبوبي</span>
 </header>
 
 <main>
 <!-- ============ UNDERSTAND ============ -->
 <section class="view" data-view="learn">
-  <div data-for="reactor">
+  <div>
     <p class="lead">تفاعل يصير داخل أنبوب. بالمدخل المواد هواية فالتفاعل سريع، وكل ما نمشي تقل المواد فيبطأ. حسبناه بالقانون وبالمحاكاة، والجوابين تطابقوا بفرق 1%.</p>
     <div class="nums">
       <div><b><bdi>0.7919</bdi></b><span>تحول المحاكاة</span></div>
@@ -46,41 +43,11 @@
       <div><dt>الحجم</dt><dd dir="ltr">V = v<sub>0</sub> τ</dd></div>
     </dl>
   </div>
-  <div data-for="insulation" hidden>
-    <p class="lead">نلف أنبوب حار بعازل فتزيد خسارة الحرارة بدل ما تقل. السبب: العازل يضيف مقاومة، بس يكبّر السطح المعرّض للهواء. بالأنبوب الصغير السطح يغلب.</p>
-    <div class="nums">
-      <div><b><bdi>84.8</bdi></b><span>W/m بدون عازل</span></div>
-      <div><b><bdi>105.7</bdi></b><span>W/m مع عازل</span></div>
-      <div><b><bdi>5.67 cm</bdi></b><span>نصف القطر الحرج</span></div>
-      <div><b><bdi>15 cm</bdi></b><span>عازل حتى نتعادل</span></div>
-    </div>
-    <h2>القصة بخمس خطوات</h2>
-    <ol class="steps">
-      <li><b>أنبوب مكشوف</b> سطحه <bdi>200 °C</bdi> بهواء <bdi>20 °C</bdi>، يخسر <bdi>84.8 W/m</bdi>.</li>
-      <li><b>نضيف عازل</b> لحد <bdi>5.67 cm</bdi>. السطح يبرد إلى <bdi>119 °C</bdi>، بس الخسارة تصعد 25%.</li>
-      <li><b>السبب</b> المساحة زادت <bdi>×2.27</bdi>، وهذا أقوى من مقاومة العازل.</li>
-      <li><b>الحد</b> أعلى خسارة عند <bdi>r<sub>c</sub> = k/h</bdi>، وبعده يبدأ العازل يشتغل صح.</li>
-      <li><b>الفايدة</b> أسلاك الكهرباء أصغر من <bdi>r<sub>c</sub></bdi>، فالغلاف البلاستيكي يبرّدها.</li>
-    </ol>
-    <h2>القوانين اللي لازم تعرفها</h2>
-    <dl class="eqs">
-      <div><dt>أنبوب مكشوف</dt><dd dir="ltr">q/L = h (2πr<sub>i</sub>)(T<sub>w</sub> − T<sub>∞</sub>)</dd></div>
-      <div><dt>أنبوب مع عازل</dt><dd dir="ltr"><span class="fr"><i>q</i><i>L</i></span> = <span class="fr"><i>2π (T<sub>i</sub> − T<sub>∞</sub>)</i><i>ln(r<sub>o</sub>/r<sub>i</sub>)/k + 1/(r<sub>o</sub>h)</i></span></dd></div>
-      <div><dt>الحرج للأسطوانة</dt><dd dir="ltr">r<sub>c</sub> = k/h</dd></div>
-      <div><dt>الحرج للكرة</dt><dd dir="ltr">r<sub>c</sub> = 2k/h</dd></div>
-    </dl>
-    <h2>متى أنتبه؟</h2>
-    <ul class="rules">
-      <li><b>أنبوب صغير أو سلك</b> قارن <bdi>r<sub>i</sub></bdi> مع <bdi>k/h</bdi> قبل ما تعزل.</li>
-      <li><b>أنبوب كبير</b> كل طبقة عازل تفيد.</li>
-      <li><b>سائل أو هوا قوي</b> <bdi>h</bdi> عالية فالمشكلة تختفي.</li>
-    </ul>
-  </div>
 </section>
 
 <!-- ============ TRY ============ -->
 <section class="view" data-view="try" hidden>
-  <div data-for="reactor">
+  <div>
     <h2>المس الأنبوب وشوف القيم</h2>
     <div class="seg" id="flow" role="group" aria-label="نوع الجريان"><button data-f="t" aria-pressed="true">Turbulent</button><button data-f="l" aria-pressed="false">Laminar</button></div>
     <div class="stage" dir="ltr">
@@ -102,25 +69,6 @@
       <div><span>CSTR</span><i id="bC"></i><b id="vC"></b></div>
     </div>
     <p class="say" id="volSay"></p>
-  </div>
-  <div data-for="insulation" hidden>
-    <h2>زيد العازل وشوف الخسارة</h2>
-    <div class="stage pipe" dir="ltr"><svg id="pipe" viewBox="0 0 360 376" role="img" aria-label="مقطع الأنبوب والعازل ومنحني خسارة الحرارة"></svg></div>
-    <label class="sl"><span><span class="k">نصف القطر الخارجي r<sub>o</sub></span> <output id="ro"></output></span><input id="rs" type="range" min="25" max="200" value="25" dir="ltr"></label>
-    <label class="sl"><span>معامل الحمل h <output id="ho"></output></span><input id="hs" type="range" min="3" max="30" value="3" dir="ltr"></label>
-    <div class="read">
-      <div><span>الخسارة</span><b id="iQ"></b></div>
-      <div><span>حرارة السطح</span><b id="iT"></b></div>
-      <div><span>r<sub>c</sub> = k/h</span><b id="iC"></b></div>
-    </div>
-    <p class="say" id="pipeSay" aria-live="polite"></p>
-    <h2>منو يغلب؟</h2>
-    <div class="bars">
-      <div><span>العازل</span><i id="b1"></i><b id="v1"></b></div>
-      <div><span>الهواء</span><i id="b2"></i><b id="v2"></b></div>
-      <div><span>المجموع</span><i id="b3"></i><b id="v3"></b></div>
-    </div>
-    <p class="hint">المقاومة بوحدة <bdi>m·°C/W</bdi>. من يصير المجموع أقل شي، الخسارة أعلى شي.</p>
   </div>
 </section>
 
@@ -148,7 +96,7 @@
   <button data-v="figs">الصور</button>
   <button data-v="ask">الدكتور يسأل</button>
 </nav>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
