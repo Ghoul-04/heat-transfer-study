@@ -37,7 +37,7 @@ var R = window.Reactor ? Reactor($('#gl'), function (project, s, T, playing) {
   if (view === 'try' && !playing && wasPlaying) { $('#play').textContent = 'شغّل المفاعل من البداية'; probe(); }
   wasPlaying = playing;
 }) : null, wasPlaying = false;
-if (!R) { $('#gl').hidden = true; $('#fallback').hidden = false; }
+if (!R) { $('#gl').hidden = true; $('#fallback').hidden = false; $('#play').hidden = true; $('.sub').textContent = 'متصفحك ما يشغّل المجسم الحي، فهاي صورته من التقرير. الأزرار بعدها تشرحلك السبب.'; }
 
 var BASE = { yaw: 40, pitch: 24, R: .5, lam: 0, mesh: 0, disc: 1, open: 1, zoom: 1, probe: 0 };
 function pose(o) { var r = {}, k; for (k in BASE) r[k] = k in o ? o[k] : BASE[k]; R.set(r); }
@@ -74,7 +74,7 @@ function bench() {
   R.sway(false); tags = { i: IN, o: OUT };
   pose({ yaw: on.tilt ? 40 : 0, pitch: on.tilt ? 26 : 7, R: on.big ? .5 : .1, lam: on.lam, mesh: on.mesh, disc: on.disc, open: on.open, probe: 1 }); probe();
 }
-$$('#toggles button').forEach(function (b) { b.onclick = function () { var k = b.dataset.g; on[k] = on[k] ? 0 : 1; b.setAttribute('aria-pressed', !!on[k]); $('#why').innerHTML = WHY[k][on[k]]; if (R) bench(); else probe(); }; });
+$$('#toggles button').forEach(function (b) { b.onclick = function () { var k = b.dataset.g; on[k] = on[k] ? 0 : 1; b.setAttribute('aria-pressed', !!on[k]); $('#why').innerHTML = WHY[k][on[k]]; if (R) bench(); else { $('#fallback').src = 'img/' + (on.lam ? 'laminar' : 'rate') + '.webp'; probe(); } }; });
 $('#why').innerHTML = 'ابدأ بـ <b>الجدار شفاف</b>: طفّيه وشوف شنو يصير.';
 $('#play').onclick = function () { if (!R) return; if (R.playing()) { R.steady(); return; } R.play(false); this.textContent = 'وقّف'; };
 
