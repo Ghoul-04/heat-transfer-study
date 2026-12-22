@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ليش هيج؟ مراجعة المناقشة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238f2469'/><text x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'>؟</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-topic="reactor">
+<header class="top">
+  <h1>ليش هيج؟</h1>
+  <div class="topics" role="group" aria-label="الموضوع">
+    <button data-t="reactor" aria-pressed="true">المفاعل</button>
+    <button data-t="insulation" aria-pressed="false">العازل</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ UNDERSTAND ============ -->
+<section class="view" data-view="learn">
+  <div data-for="reactor">
+    <p class="lead">تفاعل يصير داخل أنبوب. بالمدخل المواد هواية فالتفاعل سريع، وكل ما نمشي تقل المواد فيبطأ. حسبناه بالقانون وبالمحاكاة، والجوابين تطابقوا بفرق 1%.</p>
+    <div class="nums">
+      <div><b><bdi>0.7919</bdi></b><span>تحول المحاكاة</span></div>
+      <div><b><bdi>0.80</bdi></b><span>تحول القانون</span></div>
+      <div><b><bdi>169.8 L</bdi></b><span>حجم المفاعل</span></div>
+      <div><b><bdi>113.2 s</bdi></b><span>وقت البقاء τ</span></div>
+    </div>
+    <h2>القصة بخمس خطوات</h2>
+    <ol class="steps">
+      <li><b>المسألة</b> نريد 80% من خلات الأثيل تتفاعل مع NaOH عند <bdi>16 °C</bdi>.</li>
+      <li><b>التصميم</b> معادلة الـ PFR تعطي <bdi>V = 169.8 L</bdi>، يعني أنبوب <bdi>0.20 m × 5.40 m</bdi>.</li>
+      <li><b>المحاكاة</b> قسمنا الأنبوب إلى 126,000 خلية، وحلّينا الجريان أول وبعدين التفاعل.</li>
+      <li><b>النتيجة</b> السرعة تنزل من <bdi>1.72</bdi> بالمدخل إلى <bdi>0.26 mmol/L·s</bdi> بالمخرج، وشبه موحّدة على كل مقطع.</li>
+      <li><b>الإثبات</b> من خلّينا الجريان laminar نزل التحول إلى <bdi>0.72</bdi>. يعني قانون الـ PFR يحتاج turbulent.</li>
+    </ol>
+    <h2>القوانين اللي لازم تعرفها</h2>
+    <dl class="eqs">
+      <div><dt>سرعة التفاعل</dt><dd dir="ltr">−r<sub>A</sub> = k C<sub>A</sub> C<sub>B</sub></dd></div>
+      <div><dt>معادلة تصميم PFR</dt><dd dir="ltr">ln <span class="fr"><i>θ<sub>B</sub> − X</i><i>θ<sub>B</sub>(1 − X)</i></span> = C<sub>A0</sub>(θ<sub>B</sub> − 1) k τ</dd></div>
+      <div><dt>معادلة تصميم CSTR</dt><dd dir="ltr">τ = <span class="fr"><i>X</i><i>k C<sub>A0</sub>(1 − X)(θ<sub>B</sub> − X)</i></span></dd></div>
+      <div><dt>الحجم</dt><dd dir="ltr">V = v<sub>0</sub> τ</dd></div>
+    </dl>
+  </div>
+  <div data-for="insulation" hidden>
+    <p class="lead">نلف أنبوب حار بعازل فتزيد خسارة الحرارة بدل ما تقل. السبب: العازل يضيف مقاومة، بس يكبّر السطح المعرّض للهواء. بالأنبوب الصغير السطح يغلب.</p>
+    <div class="nums">
+      <div><b><bdi>84.8</bdi></b><span>W/m بدون عازل</span></div>
+      <div><b><bdi>105.7</bdi></b><span>W/m مع عازل</span></div>
+      <div><b><bdi>5.67 cm</bdi></b><span>نصف القطر الحرج</span></div>
+      <div><b><bdi>15 cm</bdi></b><span>عازل حتى نتعادل</span></div>
+    </div>
+    <h2>القصة بخمس خطوات</h2>
+    <ol class="steps">
+      <li><b>أنبوب مكشوف</b> سطحه <bdi>200 °C</bdi> بهواء <bdi>20 °C</bdi>، يخسر <bdi>84.8 W/m</bdi>.</li>
+      <li><b>نضيف عازل</b> لحد <bdi>5.67 cm</bdi>. السطح يبرد إلى <bdi>119 °C</bdi>، بس الخسارة تصعد 25%.</li>
+      <li><b>السبب</b> المساحة زادت <bdi>×2.27</bdi>، وهذا أقوى من مقاومة العازل.</li>
+      <li><b>الحد</b> أعلى خسارة عند <bdi>r<sub>c</sub> = k/h</bdi>، وبعده يبدأ العازل يشتغل صح.</li>
+      <li><b>الفايدة</b> أسلاك الكهرباء أصغر من <bdi>r<sub>c</sub></bdi>، فالغلاف البلاستيكي يبرّدها.</li>
+    </ol>
+    <h2>القوانين اللي لازم تعرفها</h2>
+    <dl class="eqs">
+      <div><dt>أنبوب مكشوف</dt><dd dir="ltr">q/L = h (2πr<sub>i</sub>)(T<sub>w</sub> − T<sub>∞</sub>)</dd></div>
+      <div><dt>أنبوب مع عازل</dt><dd dir="ltr"><span class="fr"><i>q</i><i>L</i></span> = <span class="fr"><i>2π (T<sub>i</sub> − T<sub>∞</sub>)</i><i>ln(r<sub>o</sub>/r<sub>i</sub>)/k + 1/(r<sub>o</sub>h)</i></span></dd></div>
+      <div><dt>الحرج للأسطوانة</dt><dd dir="ltr">r<sub>c</sub> = k/h</dd></div>
+      <div><dt>الحرج للكرة</dt><dd dir="ltr">r<sub>c</sub> = 2k/h</dd></div>
+    </dl>
+    <h2>متى أنتبه؟</h2>
+    <ul class="rules">
+      <li><b>أنبوب صغير أو سلك</b> قارن <bdi>r<sub>i</sub></bdi> مع <bdi>k/h</bdi> قبل ما تعزل.</li>
+      <li><b>أنبوب كبير</b> كل طبقة عازل تفيد.</li>
+      <li><b>سائل أو هوا قوي</b> <bdi>h</bdi> عالية فالمشكلة تختفي.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TRY ============ -->
+<section class="view" data-view="try" hidden>
+  <div data-for="reactor">
+    <h2>المس الأنبوب وشوف القيم</h2>
+    <div class="seg" id="flow" role="group" aria-label="نوع الجريان"><button data-f="t" aria-pressed="true">Turbulent</button><button data-f="l" aria-pressed="false">Laminar</button></div>
+    <div class="stage" dir="ltr">
+      <canvas id="tube" width="900" height="260" role="img" aria-label="مقطع طولي بالمفاعل ملوّن حسب سرعة التفاعل"></canvas>
+      <div class="scale"><span>0</span><i></i><span>1.75 mmol/L·s</span></div>
+    </div>
+    <label class="sl"><span>المسافة من المدخل <output id="xo"></output></span><input id="xs" type="range" min="0" max="100" value="30" dir="ltr"></label>
+    <div class="read">
+      <div><span>التحول X</span><b id="rX"></b></div>
+      <div><span>التركيز <bdi>mol/L</bdi></span><b id="rC"></b></div>
+      <div><span>السرعة <bdi>−r<sub>A</sub></bdi></span><b id="rR"></b></div>
+    </div>
+    <p class="say" id="tubeSay" aria-live="polite"></p>
+    <button class="btn" id="play">شغّل المفاعل من البداية</button>
+    <h2>ليش PFR مو CSTR؟</h2>
+    <label class="sl"><span>التحول المطلوب <output id="to"></output></span><input id="ts" type="range" min="10" max="95" value="80" dir="ltr"></label>
+    <div class="bars">
+      <div><span>PFR</span><i id="bP"></i><b id="vP"></b></div>
+      <div><span>CSTR</span><i id="bC"></i><b id="vC"></b></div>
+    </div>
+    <p class="say" id="volSay"></p>
+  </div>
+  <div data-for="insulation" hidden>
+    <h2>زيد العازل وشوف الخسارة</h2>
+    <div class="stage pipe" dir="ltr"><svg id="pipe" viewBox="0 0 360 376" role="img" aria-label="مقطع الأنبوب والعازل ومنحني خسارة الحرارة"></svg></div>
+    <label class="sl"><span><span class="k">نصف القطر الخارجي r<sub>o</sub></span> <output id="ro"></output></span><input id="rs" type="range" min="25" max="200" value="25" dir="ltr"></label>
+    <label class="sl"><span>معامل الحمل h <output id="ho"></output></span><input id="hs" type="range" min="3" max="30" value="3" dir="ltr"></label>
+    <div class="read">
+      <div><span>الخسارة</span><b id="iQ"></b></div>
+      <div><span>حرارة السطح</span><b id="iT"></b></div>
+      <div><span>r<sub>c</sub> = k/h</span><b id="iC"></b></div>
+    </div>
+    <p class="say" id="pipeSay" aria-live="polite"></p>
+    <h2>منو يغلب؟</h2>
+    <div class="bars">
+      <div><span>العازل</span><i id="b1"></i><b id="v1"></b></div>
+      <div><span>الهواء</span><i id="b2"></i><b id="v2"></b></div>
+      <div><span>المجموع</span><i id="b3"></i><b id="v3"></b></div>
+    </div>
+    <p class="hint">المقاومة بوحدة <bdi>m·°C/W</bdi>. من يصير المجموع أقل شي، الخسارة أعلى شي.</p>
+  </div>
+</section>
+
+<!-- ============ FIGURES ============ -->
+<section class="view" data-view="figs" hidden><div id="figs"></div></section>
+
+<!-- ============ VIVA ============ -->
+<section class="view" data-view="ask" hidden>
+  <div class="card" id="card">
+    <div class="cardtop"><span id="cCat"></span><span id="cScore"></span></div>
+    <p class="q" id="cQ"></p>
+    <div id="cA" hidden></div>
+    <div class="acts" id="acts"></div>
+  </div>
+  <h2>كل الأسئلة</h2>
+  <input id="find" type="search" placeholder="ابحث: شفاف، عمودي، laminar" aria-label="ابحث بالأسئلة">
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="الأقسام">
+  <button data-v="learn" aria-current="true">افهمها</button>
+  <button data-v="try">جرّبها</button>
+  <button data-v="figs">الصور</button>
+  <button data-v="ask">الدكتور يسأل</button>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
